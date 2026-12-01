@@ -14,14 +14,18 @@ debug "BASE: $BASE"
 YEAR=$(date +%Y)
 debug "YEAR: $YEAR"
 
+# ensure year directory exists
+mkdir -p "$BASE/$YEAR"
+
 # get next day serial number, i.e. if last is day-05, next is day-06
 LAST=$(ls "$BASE/$YEAR" | grep -E '^day-[0-9]{2}$' | sort -n | tail -1)
+LAST=${LAST:-day-00}  # default to day-00 so the next day will be day-01
 NEXT=$(printf "%02d" $((10#${LAST##*-} + 1)))
 debug "LAST: $LAST"
 debug "NEXT: $NEXT"
 
 # create new day directory
-mkdir "$BASE/$YEAR/day-$NEXT"
+mkdir -p "$BASE/$YEAR/day-$NEXT"
 
 # create boilerplate files
 echo 's = open("input.txt").read()' > "$BASE/$YEAR/day-$NEXT/day-$NEXT.py"
